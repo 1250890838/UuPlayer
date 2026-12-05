@@ -16,6 +16,21 @@ set_source_files_properties(${qml_singletons}
 
 set(qml_files
     ui/qml/Main.qml
+    ui/qml/components/CScrollBar.qml
+    ui/qml/components/CTab.qml
+    ui/qml/components/CarouselView.qml
+    ui/qml/components/CatlistItem.qml
+    ui/qml/components/IconButton.qml
+    ui/qml/components/IconLabel.qml
+    ui/qml/components/PlaylistItem.qml
+    ui/qml/components/RoundedImage.qml
+    ui/qml/components/RoundedRectangle.qml
+    ui/qml/components/SearchBar.qml
+    ui/qml/components/TextIconButton.qml
+    ui/qml/components/Toast.qml
+    ui/qml/components/UScrollBar.qml
+    ui/qml/components/UTextEdit.qml
+    ui/qml/components/Utils.js
     ui/qml/leftNavigationPanel/LeftNavigationPanel.qml
     ui/qml/leftNavigationPanel/NavigateLogic.js
     ui/qml/leftNavigationPanel/NavigationPanelItem.qml
@@ -57,31 +72,9 @@ set(qml_files
     ui/qml/titleBar/TitleBar.qml
 )
 
-set(ui_base_files
-    ui_base/CScrollBar.qml
-    ui_base/CTab.qml
-    ui_base/CarouselView.qml
-    ui_base/CatlistItem.qml
-    ui_base/IconButton.qml
-    ui_base/IconLabel.qml
-    ui_base/PlaylistItem.qml
-    ui_base/RoundedImage.qml
-    ui_base/RoundedRectangle.qml
-    ui_base/SearchBar.qml
-    ui_base/TextIconButton.qml
-    ui_base/Toast.qml
-    ui_base/UScrollBar.qml
-    ui_base/UTextEdit.qml
-    ui_base/Utils.js
-)
-
-foreach(qml_file IN LISTS qml_files qml_singletons ui_base_files)
+foreach(qml_file IN LISTS qml_files qml_singletons)
     get_filename_component(qml_abs "${qml_file}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-    if(qml_file MATCHES "^ui_base/")
-        get_filename_component(qml_alias "${qml_abs}" NAME)
-    else()
-        file(RELATIVE_PATH qml_alias "${CMAKE_CURRENT_SOURCE_DIR}/ui/qml" "${qml_abs}")
-    endif()
+    file(RELATIVE_PATH qml_alias "${CMAKE_CURRENT_SOURCE_DIR}/ui/qml" "${qml_abs}")
     set_source_files_properties(${qml_file} PROPERTIES QT_RESOURCE_ALIAS "${qml_alias}")
 endforeach()
 
@@ -219,7 +212,6 @@ qt_add_qml_module(uu
     QML_FILES
         ${qml_files}
         ${qml_singletons}
-        ${ui_base_files}
     SOURCES
         viewmodels/featuredplaylisthubcontroller.h
         viewmodels/featuredplaylisthubcontroller.cc
