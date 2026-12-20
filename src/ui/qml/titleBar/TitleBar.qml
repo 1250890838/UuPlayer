@@ -60,7 +60,7 @@ Item {
                     }
                     Text {
                         id: title
-                        text: "奶龙云音乐"
+                        text: "网易云音乐"
                         anchors.verticalCenter: parent.verticalCenter
                         font.pointSize: 13.5
                         font.letterSpacing: 2
