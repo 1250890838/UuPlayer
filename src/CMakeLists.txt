@@ -177,18 +177,18 @@ qt_add_executable(uu
     core/repositories/songrepository.h
     core/repositories/songrepository.cc
 
-    viewmodels/featuredplaylisthubcontroller.h
-    viewmodels/featuredplaylisthubcontroller.cc
-    viewmodels/homepagecontroller.h
-    viewmodels/homepagecontroller.cc
+    viewmodels/featuredplaylisthubviewmodel.h
+    viewmodels/featuredplaylisthubviewmodel.cc
+    viewmodels/homepageviewmodel.h
+    viewmodels/homepageviewmodel.cc
     viewmodels/logincontroller.h
     viewmodels/logincontroller.cc
     viewmodels/lyricsviewcontroller.h
     viewmodels/lyricsviewcontroller.cc
     viewmodels/playcontroller.h
     viewmodels/playcontroller.cc
-    viewmodels/playlistdetailscontroller.h
-    viewmodels/playlistdetailscontroller.cc
+    viewmodels/playlistdetailsviewmodel.h
+    viewmodels/playlistdetailsviewmodel.cc
     viewmodels/models/mediaitemfilterproxymodel.h
     viewmodels/models/mediaitemfilterproxymodel.cc
     viewmodels/models/mediaitemmodel.h
@@ -213,12 +213,12 @@ qt_add_qml_module(uu
         ${qml_files}
         ${qml_singletons}
     SOURCES
-        viewmodels/featuredplaylisthubcontroller.h
-        viewmodels/featuredplaylisthubcontroller.cc
-        viewmodels/homepagecontroller.h
-        viewmodels/homepagecontroller.cc
-        viewmodels/playlistdetailscontroller.h
-        viewmodels/playlistdetailscontroller.cc
+        viewmodels/featuredplaylisthubviewmodel.h
+        viewmodels/featuredplaylisthubviewmodel.cc
+        viewmodels/homepageviewmodel.h
+        viewmodels/homepageviewmodel.cc
+        viewmodels/playlistdetailsviewmodel.h
+        viewmodels/playlistdetailsviewmodel.cc
         ui/windowhelper.h
         ui/windowhelper.cc
     RESOURCES

@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import app
-import App.Enums 1.0
 
 Flickable {
     id: root
@@ -16,22 +15,22 @@ Flickable {
 
     Component.onCompleted: {
         globalScrollBar.currentFlickable = this
-        detailsController.fetchDetail(root.playlistId)
-        detailsController.fetchComments(root.playlistId,
-                                        detailsController.offset,
-                                        detailsController.limit)
-        detailsController.fetchSubscribers(root.playlistId)
+        detailsViewModel.fetchDetail(root.playlistId)
+        detailsViewModel.fetchComments(root.playlistId,
+                                        detailsViewModel.offset,
+                                        detailsViewModel.limit)
+        detailsViewModel.fetchSubscribers(root.playlistId)
     }
 
-    PlaylistDetailsController {
-        id: detailsController
+    PlaylistDetailsViewModel {
+        id: detailsViewModel
         property int offset: 0
         readonly property int limit: 10
         onCommentsChanged: {
             offset += limit
         }
         onCoverUrlChanged: {
-            ThemeManager.applyThemeFromUrl(detailsController.coverUrl)
+            ThemeManager.applyThemeFromUrl(detailsViewModel.coverUrl)
         }
     }
     ColumnLayout {
@@ -43,7 +42,7 @@ Flickable {
             RoundedImage {
                 id: coverImage
                 radius: 10
-                imageUrl: detailsController.coverUrl
+                imageUrl: detailsViewModel.coverUrl
                 width: 170
                 height: 170
                 isTopLeftRounded: true
@@ -56,7 +55,7 @@ Flickable {
                 spacing: 10
                 Text {
                     id: name
-                    text: detailsController.name
+                    text: detailsViewModel.name
                     font {
                         bold: true
                         pointSize: 16
@@ -65,7 +64,7 @@ Flickable {
                 Text {
                     id: desc
                     width: 548
-                    text: detailsController.desc
+                    text: detailsViewModel.desc
                     font.pointSize: 9
                     height: font.pointSize + 2
                     color: "#54534d"
@@ -77,7 +76,7 @@ Flickable {
                     RoundedImage {
                         id: avatarImage
                         radius: 12.5
-                        imageUrl: detailsController.creatorCoverUrl
+                        imageUrl: detailsViewModel.creatorCoverUrl
                         width: 25
                         height: 25
                         isTopLeftRounded: true
@@ -88,7 +87,7 @@ Flickable {
                     spacing: 10
                     Text {
                         id: avatarName
-                        text: detailsController.creatorName
+                        text: detailsViewModel.creatorName
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
@@ -96,7 +95,7 @@ Flickable {
                         color: "gray"
                         font.pointSize: 8.5
                         text: Utils.convertMillisecondsToDate(
-                                  detailsController.createTime) + qsTr("创建")
+                                  detailsViewModel.createTime) + qsTr("创建")
                         anchors.verticalCenter: parent.verticalCenter
                     }
                 }
@@ -129,7 +128,7 @@ Flickable {
                             }
                             onReleased: {
                                 scale = 1
-                                detailsController.playAll()
+                                detailsViewModel.playAll()
                             }
                         }
                     }
@@ -141,7 +140,7 @@ Flickable {
                             anchors.fill: parent
                             iconWidth: 16
                             iconHeight: 16
-                            text: detailsController.subscribedCount
+                            text: detailsViewModel.subscribedCount
                             textColor: "black"
                             textPointSize: 8.5
                             textBold: true
@@ -222,7 +221,7 @@ Flickable {
             CTab {
                 id: subscribersTab
                 text: "收藏者"
-                additionText: detailsController.subscribedCount
+                additionText: detailsViewModel.subscribedCount
                 isCurrentItem: tabsRow.currentTab === subscribersTab
                 onClicked: {
                     tabsRow.currentTab.isCurrentItem = false
@@ -255,7 +254,7 @@ Flickable {
                     animationDuration: 100
                     placeholderText: qsTr("搜索")
                     onSearchRequested: query => {
-                                           detailsController.medias.setFilterString(
+                                           detailsViewModel.medias.setFilterString(
                                                query)
                                        }
                 }
@@ -304,8 +303,8 @@ Flickable {
                                                      role = Qt.UserRole + 5
                                                  }
 
-                                                 detailsController.medias.sortRole = role
-                                                 detailsController.medias.sort(
+                                                 detailsViewModel.medias.sortRole = role
+                                                 detailsViewModel.medias.sort(
                                                      column, order)
                                                  headerAlbumItem.resetChoice()
                                                  headerDurationItem.resetChoice(
@@ -333,8 +332,8 @@ Flickable {
                                                  } else if (choice === 2) {
                                                      order = Qt.DescendingOrder
                                                  }
-                                                 detailsController.medias.sortRole = role
-                                                 detailsController.medias.sort(
+                                                 detailsViewModel.medias.sortRole = role
+                                                 detailsViewModel.medias.sort(
                                                      column, order)
                                                  headerDurationItem.resetChoice(
                                                      )
@@ -362,8 +361,8 @@ Flickable {
                                                  } else if (choice === 2) {
                                                      order = Qt.DescendingOrder
                                                  }
-                                                 detailsController.medias.sortRole = role
-                                                 detailsController.medias.sort(
+                                                 detailsViewModel.medias.sortRole = role
+                                                 detailsViewModel.medias.sort(
                                                      column, order)
                                                  headerTitleItem.resetChoice()
                                                  headerAlbumItem.resetChoice()
@@ -375,14 +374,14 @@ Flickable {
 
                     Repeater {
                         id: mediaItemsRepeater
-                        model: detailsController.medias
+                        model: detailsViewModel.medias
                         delegate: MediaItem {
                             implicitHeight: 55
                             Layout.fillWidth: true
                             onPlayRequested: {
-                                detailsController.fetchMediaUrl(model.id,
+                                detailsViewModel.fetchMediaUrl(model.id,
                                                                 SoundLevel.Standard)
-                                detailsController.fetchLyric(model.id)
+                                detailsViewModel.fetchLyric(model.id)
                             }
                         }
                     }
@@ -431,7 +430,7 @@ Flickable {
 
                     Repeater {
                         id: commentRepeater
-                        model: detailsController.comments
+                        model: detailsViewModel.comments
                         delegate: CommentItem {
                             width: commentsPage.width
                         }
@@ -459,7 +458,7 @@ Flickable {
                     spacing: 20
                     Repeater {
                         id: subscriberRepeater
-                        model: detailsController.subscribers
+                        model: detailsViewModel.subscribers
                         SubscriberItem {}
                     }
                 }

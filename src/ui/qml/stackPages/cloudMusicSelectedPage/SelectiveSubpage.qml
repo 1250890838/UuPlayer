@@ -12,10 +12,10 @@ Flickable {
     clip: true
     Component.onCompleted: {
         globalScrollBar.currentFlickable = this;
-        homepageController.fetch();
+        homepageViewModel.fetch();
     }
-    HomepageController {
-        id: homepageController
+    HomepageViewModel {
+        id: homepageViewModel
     }
     ColumnLayout {
         id: rootLayout
@@ -26,7 +26,7 @@ Flickable {
             implicitWidth: parent.width
             implicitHeight: 200
             CarouselView {
-                dataModel: homepageController.banners
+                dataModel: homepageViewModel.banners
                 anchors.fill: parent
                 delegate: Item {
                     id: delegateRoot
@@ -69,7 +69,7 @@ Flickable {
             CarouselView {
                 anchors.fill: parent
                 itemsPerPage: parent.width / 192
-                dataModel: homepageController.recommendedPlaylists
+                dataModel: homepageViewModel.recommendedPlaylists
                 delegate: PlaylistItem {
                 }
             }
@@ -129,7 +129,7 @@ Flickable {
             Layout.fillWidth: true
             Layout.leftMargin: 6
             Repeater {
-                model: homepageController.recommendedStyleSongs
+                model: homepageViewModel.recommendedStyleSongs
                 delegate: rcmdSongItemComponent
             }
         }

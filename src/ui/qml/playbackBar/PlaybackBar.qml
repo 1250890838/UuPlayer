@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import app
-import App.Enums
 
 Item {
     id: root

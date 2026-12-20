@@ -26,7 +26,7 @@ class SongRepository;
 
 namespace viewmodel {
 
-class PlaylistDetailsController : public QObject {
+class PlaylistDetailsViewModel : public QObject {
   Q_OBJECT
   QML_ELEMENT
   Q_PROPERTY(entities::PlaylistItem playlist READ playlist BINDABLE
@@ -50,8 +50,8 @@ class PlaylistDetailsController : public QObject {
       qulonglong createTime READ createTime BINDABLE bindableCreateTime FINAL)
 
  public:
-  PlaylistDetailsController();
-  ~PlaylistDetailsController() override = default;
+  PlaylistDetailsViewModel();
+  ~PlaylistDetailsViewModel() override = default;
 
   Q_INVOKABLE void fetchDetail(qulonglong id);
   Q_INVOKABLE void fetchLyric(qulonglong id);

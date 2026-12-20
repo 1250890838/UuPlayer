@@ -28,14 +28,6 @@ int main(int argc, char* argv[]) {
   engine.addImageProvider(QStringLiteral("net"),
                           new ui::ImageProvider(imageStore));
 
-  qmlRegisterUncreatableMetaObject(error_code::staticMetaObject, "App.Enums", 1,
-                                   0, "ErrorCode", "ErrorCode 只用于枚举");
-  qmlRegisterUncreatableMetaObject(sound_level::staticMetaObject, "App.Enums",
-                                   1, 0, "SoundLevel",
-                                   "SoundLevel 只用于枚举");
-  qmlRegisterUncreatableMetaObject(play_mode::staticMetaObject, "App.Enums", 1,
-                                   0, "PlayMode", "PlayMode 只用于枚举");
-
   qmlRegisterSingletonInstance("app", 1, 0, "PlayController", context.play());
   qmlRegisterSingletonInstance("app", 1, 0, "LyricsViewController",
                                context.lyrics());

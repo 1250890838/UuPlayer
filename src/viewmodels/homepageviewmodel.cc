@@ -1,11 +1,11 @@
-#include "homepagecontroller.h"
+#include "homepageviewmodel.h"
 
 #include "app/appcontext.h"
 #include "repositories/homepagerepository.h"
 
 namespace viewmodel {
 
-HomepageController::HomepageController(QObject* parent) : QObject(parent) {
+HomepageViewModel::HomepageViewModel(QObject* parent) : QObject(parent) {
   m_homepage = app::AppContext::instance()->homepage();
 
   connect(m_homepage, &core::HomepageRepository::ready, this,
@@ -52,7 +52,7 @@ HomepageController::HomepageController(QObject* parent) : QObject(parent) {
           });
 }
 
-void HomepageController::fetch(bool refresh) {
+void HomepageViewModel::fetch(bool refresh) {
   m_homepage->fetch(refresh);
 }
 

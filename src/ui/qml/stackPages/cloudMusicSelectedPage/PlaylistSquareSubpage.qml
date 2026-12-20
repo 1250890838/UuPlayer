@@ -19,7 +19,7 @@ Flickable {
         const threshold = 5;
         if (!loading && root.contentY + root.height >= root.contentHeight - threshold) {
             fetchAttributes.offset += fetchAttributes.limit;
-            hubController.fetchPlaylistItems(fetchAttributes.name, fetchAttributes.offset, fetchAttributes.limit);
+            hubViewModel.fetchPlaylistItems(fetchAttributes.name, fetchAttributes.offset, fetchAttributes.limit);
         }
     }
 
@@ -30,15 +30,15 @@ Flickable {
         property int limit: 12
     }
 
-    FeaturedPlaylistHubController {
-        id: hubController
+    FeaturedPlaylistHubViewModel {
+        id: hubViewModel
     }
 
     Connections {
-        target: hubController
+        target: hubViewModel
         function onCategoriesChanged() {
-            fetchAttributes.name = Object.values(hubController.categories ?? {})[0][0] ?? "清晨";
-            hubController.fetchPlaylistItems(fetchAttributes.name, fetchAttributes.offset, fetchAttributes.limit);
+            fetchAttributes.name = Object.values(hubViewModel.categories ?? {})[0][0] ?? "清晨";
+            hubViewModel.fetchPlaylistItems(fetchAttributes.name, fetchAttributes.offset, fetchAttributes.limit);
         }
     }
 
@@ -54,7 +54,7 @@ Flickable {
             Layout.fillWidth: true
             Repeater {
                 id: repeater
-                model: Object.values(hubController.categories)[0]?.slice(0, 6)
+                model: Object.values(hubViewModel.categories)[0]?.slice(0, 6)
                 delegate: CatlistItem {
                     required property string modelData
                     text: modelData
@@ -62,8 +62,8 @@ Flickable {
                         playlistSquareSubpageColumnLayout.currentCatItem = this;
                         fetchAttributes.name = modelData;
                         fetchAttributes.offset = 0;
-                        hubController.clearPlaylistItems();
-                        hubController.fetchPlaylistItems(fetchAttributes.name, fetchAttributes.offset, fetchAttributes.limit);
+                        hubViewModel.clearPlaylistItems();
+                        hubViewModel.fetchPlaylistItems(fetchAttributes.name, fetchAttributes.offset, fetchAttributes.limit);
                     }
                 }
             }
@@ -84,7 +84,7 @@ Flickable {
             rowSpacing: 20
             Repeater {
                 id: repeater2
-                model: hubController.currPlaylistItems
+                model: hubViewModel.currPlaylistItems
                 delegate: PlaylistItem {
                     Layout.fillWidth: true
                     Layout.preferredHeight: width / 0.77
@@ -101,12 +101,12 @@ Flickable {
 
     CatlistDialog {
         id: catlistDialog
-        map: hubController.categories
+        map: hubViewModel.categories
         y: moreCatItem.y + moreCatItem.height + 25
         x: 45
     }
     Component.onCompleted: {
         globalScrollBar.currentFlickable = this;
-        hubController.fetchCategories();
+        hubViewModel.fetchCategories();
     }
 }

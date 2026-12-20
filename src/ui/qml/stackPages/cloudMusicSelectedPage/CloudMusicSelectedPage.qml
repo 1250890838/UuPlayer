@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import app
-import App.Enums 1.0
 
 Page {
     id: root

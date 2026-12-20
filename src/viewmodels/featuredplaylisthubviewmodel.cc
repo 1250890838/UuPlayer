@@ -1,11 +1,11 @@
-#include "featuredplaylisthubcontroller.h"
+#include "featuredplaylisthubviewmodel.h"
 
 #include "app/appcontext.h"
 #include "repositories/playlistrepository.h"
 
 namespace viewmodel {
 
-FeaturedPlaylistHubController::FeaturedPlaylistHubController() {
+FeaturedPlaylistHubViewModel::FeaturedPlaylistHubViewModel() {
   m_playlists = app::AppContext::instance()->playlists();
 
   connect(m_playlists, &core::PlaylistRepository::topReady, this,
@@ -32,17 +32,17 @@ FeaturedPlaylistHubController::FeaturedPlaylistHubController() {
           });
 }
 
-void FeaturedPlaylistHubController::fetchPlaylistItems(const QString& tag,
+void FeaturedPlaylistHubViewModel::fetchPlaylistItems(const QString& tag,
                                                        quint32 offset,
                                                        quint32 limit) {
   m_playlists->fetchTop(tag, int(offset), int(limit));
 }
 
-void FeaturedPlaylistHubController::clearPlaylistItems() {
+void FeaturedPlaylistHubViewModel::clearPlaylistItems() {
   m_playlistItemModel.clear();
 }
 
-void FeaturedPlaylistHubController::fetchCategories() {
+void FeaturedPlaylistHubViewModel::fetchCategories() {
   m_playlists->fetchCategories();
 }
 

@@ -14,7 +14,7 @@ class PlaylistRepository;
 
 namespace viewmodel {
 
-class FeaturedPlaylistHubController : public QObject {
+class FeaturedPlaylistHubViewModel : public QObject {
   Q_OBJECT
   QML_ELEMENT
   Q_PROPERTY(PlaylistItemModel* currPlaylistItems READ currPlaylistItems NOTIFY
@@ -23,7 +23,7 @@ class FeaturedPlaylistHubController : public QObject {
                  BINDABLE bindableCategories FINAL)
 
  public:
-  FeaturedPlaylistHubController();
+  FeaturedPlaylistHubViewModel();
 
   Q_INVOKABLE void fetchPlaylistItems(const QString& tag, quint32 offset,
                                       quint32 limit);
@@ -42,9 +42,9 @@ class FeaturedPlaylistHubController : public QObject {
 
  private:
   core::PlaylistRepository* m_playlists = nullptr;
-  Q_OBJECT_BINDABLE_PROPERTY(FeaturedPlaylistHubController, QVariantMap,
+  Q_OBJECT_BINDABLE_PROPERTY(FeaturedPlaylistHubViewModel, QVariantMap,
                              m_categories,
-                             &FeaturedPlaylistHubController::categoriesChanged);
+                             &FeaturedPlaylistHubViewModel::categoriesChanged);
   PlaylistItemModel m_playlistItemModel;
 };
 

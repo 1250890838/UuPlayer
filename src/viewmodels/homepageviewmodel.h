@@ -12,7 +12,7 @@ class HomepageRepository;
 
 namespace viewmodel {
 
-class HomepageController : public QObject {
+class HomepageViewModel : public QObject {
   Q_OBJECT
   QML_ELEMENT
   Q_PROPERTY(QVariantList banners READ banners BINDABLE bindableBanners FINAL)
@@ -22,7 +22,7 @@ class HomepageController : public QObject {
                  BINDABLE bindableRecommendedStyleSongs FINAL)
 
  public:
-  explicit HomepageController(QObject* parent = nullptr);
+  explicit HomepageViewModel(QObject* parent = nullptr);
 
   Q_INVOKABLE void fetch(bool refresh = false);
 

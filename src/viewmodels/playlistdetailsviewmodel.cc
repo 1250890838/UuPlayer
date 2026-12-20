@@ -1,4 +1,4 @@
-#include "playlistdetailscontroller.h"
+#include "playlistdetailsviewmodel.h"
 
 #include "app/appcontext.h"
 #include "playcontroller.h"
@@ -8,7 +8,7 @@
 
 namespace viewmodel {
 
-PlaylistDetailsController::PlaylistDetailsController() {
+PlaylistDetailsViewModel::PlaylistDetailsViewModel() {
   app::AppContext* context = app::AppContext::instance();
   m_playlists = context->playlists();
   m_commentsRepository = context->comments();
@@ -75,22 +75,22 @@ PlaylistDetailsController::PlaylistDetailsController() {
           });
 }
 
-void PlaylistDetailsController::fetchDetail(qulonglong id) {
+void PlaylistDetailsViewModel::fetchDetail(qulonglong id) {
   m_comments.setValue({});
   m_subscribers.setValue({});
   m_playlists->fetchDetail(id);
 }
 
-void PlaylistDetailsController::fetchLyric(qulonglong id) {
+void PlaylistDetailsViewModel::fetchLyric(qulonglong id) {
   m_songs->fetchLyric(id);
 }
 
-void PlaylistDetailsController::fetchComments(qulonglong id, quint32 offset,
+void PlaylistDetailsViewModel::fetchComments(qulonglong id, quint32 offset,
                                               quint32 limit) {
   m_commentsRepository->fetchPlaylistComments(id, int(offset), int(limit));
 }
 
-void PlaylistDetailsController::fetchMediaUrl(
+void PlaylistDetailsViewModel::fetchMediaUrl(
     qulonglong id, sound_level::SoundQualityLevel level) {
   const entities::MediaItem item = m_mediasModel.getItemForId(id);
   if (item.id != 0) {
@@ -99,12 +99,12 @@ void PlaylistDetailsController::fetchMediaUrl(
   m_player->play(id, level);
 }
 
-void PlaylistDetailsController::fetchSubscribers(qulonglong id, quint32 offset,
+void PlaylistDetailsViewModel::fetchSubscribers(qulonglong id, quint32 offset,
                                                  quint32 limit) {
   m_playlists->fetchSubscribers(id, int(offset), int(limit));
 }
 
-void PlaylistDetailsController::playAll() {
+void PlaylistDetailsViewModel::playAll() {
   const QList<entities::MediaItem> items = m_mediasModel.items();
   if (items.isEmpty()) {
     return;

@@ -108,8 +108,8 @@ Popup {
                         onClicked: {
                             fetchAttributes.name = modelData;
                             fetchAttributes.offset = 0;
-                            hubController.clearPlaylistItems();
-                            hubController.fetchPlaylistItems(fetchAttributes.name, fetchAttributes.offset, fetchAttributes.limit);
+                            hubViewModel.clearPlaylistItems();
+                            hubViewModel.fetchPlaylistItems(fetchAttributes.name, fetchAttributes.offset, fetchAttributes.limit);
                             playlistSquareSubpageColumnLayout.currentCatItem = this;
                         }
                     }
