@@ -53,10 +53,6 @@ Item {
         width: parent.width / 3 * 2
         height: width
         radius: height / 2
-        isTopLeftRounded: true
-        isTopRightRounded: true
-        isBottomLeftRounded: true
-        isBottomRightRounded: true
         RotationAnimation on rotation {
             from: albumImage.rotation
             to: 360

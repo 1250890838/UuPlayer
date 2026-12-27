@@ -45,10 +45,6 @@ Flickable {
                 imageUrl: detailsViewModel.coverUrl
                 width: 170
                 height: 170
-                isTopLeftRounded: true
-                isTopRightRounded: true
-                isBottomLeftRounded: true
-                isBottomRightRounded: true
             }
 
             Column {
@@ -79,10 +75,6 @@ Flickable {
                         imageUrl: detailsViewModel.creatorCoverUrl
                         width: 25
                         height: 25
-                        isTopLeftRounded: true
-                        isTopRightRounded: true
-                        isBottomLeftRounded: true
-                        isBottomRightRounded: true
                     }
                     spacing: 10
                     Text {

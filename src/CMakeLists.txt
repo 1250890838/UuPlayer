@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 3.21)
 
 project(uu VERSION 1.0 LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Quick Gui Multimedia Network Concurrent)
-qt_standard_project_setup(REQUIRES 6.5)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Quick Gui Multimedia Network Concurrent)
+qt_standard_project_setup(REQUIRES 6.7)
 find_package(QWindowKit COMPONENTS Core Widgets Quick REQUIRED)
 
 set(qml_singletons
@@ -24,7 +24,7 @@ set(qml_files
     ui/qml/components/IconLabel.qml
     ui/qml/components/PlaylistItem.qml
     ui/qml/components/RoundedImage.qml
-    ui/qml/components/RoundedRectangle.qml
+
     ui/qml/components/SearchBar.qml
     ui/qml/components/TextIconButton.qml
     ui/qml/components/Toast.qml
@@ -68,7 +68,7 @@ set(qml_files
     ui/qml/stackPages/localMusicPage/SelectLocalDirsDialog.qml
     ui/qml/stackPages/skinPage/SkinItem.qml
     ui/qml/stackPages/skinPage/SkinPage.qml
-    ui/qml/titleBar/LoginDialog.qml
+    ui/qml/titleBar/LoginWindow.qml
     ui/qml/titleBar/TitleBar.qml
 )
 

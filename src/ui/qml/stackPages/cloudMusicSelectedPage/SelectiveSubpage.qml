@@ -34,10 +34,6 @@ Flickable {
                     RoundedImage {
                         imageUrl: itemModel.picUrl
                         anchors.fill: parent
-                        isTopLeftRounded: true
-                        isTopRightRounded: true
-                        isBottomLeftRounded: true
-                        isBottomRightRounded: true
                         radius: 12
                     }
                 }
@@ -87,10 +83,6 @@ Flickable {
                     RoundedImage {
                         id: rcmdSongItemImage
                         imageUrl: modelData.picUrl
-                        isTopLeftRounded: true
-                        isBottomLeftRounded: true
-                        isTopRightRounded: true
-                        isBottomRightRounded: true
                         width: 90
                         height: 90
                         radius: 8

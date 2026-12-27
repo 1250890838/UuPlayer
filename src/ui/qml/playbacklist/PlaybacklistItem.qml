@@ -27,10 +27,6 @@ Item {
             anchors.fill: parent
             RoundedImage {
                 id: dragItemcoverImage
-                isTopLeftRounded: true
-                isTopRightRounded: true
-                isBottomLeftRounded: true
-                isBottomRightRounded: true
                 radius: 2
                 width: 25
                 height: 25
@@ -88,10 +84,6 @@ Item {
 
             RoundedImage {
                 id: coverImage
-                isTopLeftRounded: true
-                isTopRightRounded: true
-                isBottomLeftRounded: true
-                isBottomRightRounded: true
                 radius: 5
                 width: 50
                 height: 50

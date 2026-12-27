@@ -33,10 +33,6 @@ Item {
             anchors.fill: parent
             anchors.margins: root.margins
             imageUrl: mouseArea.containsMouse ? root.hoveredIcon : root.icon
-            isTopLeftRounded: true
-            isTopRightRounded: true
-            isBottomLeftRounded: true
-            isBottomRightRounded: true
             radius: root.radius
         }
     }

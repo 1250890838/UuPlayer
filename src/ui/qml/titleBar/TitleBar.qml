@@ -80,14 +80,16 @@ Item {
                 iconHeight: 32
                 text: "未登录"
                 onClicked: {
-                    let loginDialog = Qt.createComponent("LoginDialog.qml")
-                    let incubator = loginDialog.incubateObject(
+                    let loginWindow = Qt.createComponent("LoginWindow.qml")
+                    let incubator = loginWindow.incubateObject(
                             null, {//    "dim": false
                             }, Qt.Asynchronous)
                     incubator.onStatusChanged = function (status) {
-                        if (status === Component.Ready) {
-                            let dialog = incubator.object
-                        }
+                         if (status === Component.Ready) {
+                             let dialog = incubator.object
+                         } else if(status === Component.Error){
+                            console.error("LoginWindow.qml can't created!")
+                         }
                     }
                 }
                 Component.onCompleted: windowAgent.setHitTestVisible(this)

@@ -2,32 +2,40 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
 
-Rectangle {
+Item {
     id: root
-    property real radius
+
     required property url imageUrl
-    property alias isTopLeftRounded: maskRect.isTopLeftRounded
-    property alias isTopRightRounded: maskRect.isTopRightRounded
-    property alias isBottomLeftRounded: maskRect.isBottomLeftRounded
-    property alias isBottomRightRounded: maskRect.isBottomRightRounded
-    property alias sourceSize: image.sourceSize
-    property bool isCircle: false
-    color: "transparent"
+    property alias radius: mask.radius
+    property alias topLeftRadius: mask.topLeftRadius
+    property alias topRightRadius: mask.topRightRadius
+    property alias bottomLeftRadius: mask.bottomLeftRadius
+    property alias bottomRightRadius: mask.bottomRightRadius
 
     BusyIndicator {
         id: busyIndicator
-        anchors.fill: parent
         visible: image.status == Image.Loading
-        running: image.status == Image.Loading
+        anchors.fill: parent
+        running: visible
     }
 
     Image {
         id: image
+        visible: false
         anchors.fill: parent
         source: root.imageUrl
+        sourceSize: Qt.size(root.width,root.height)
+        asynchronous: true
+    }
+
+    Rectangle {
+        id: mask
+        width: image.width
+        height: image.height
+        layer.enabled: true
+        layer.smooth: true
         visible: false
-        fillMode: Image.Stretch
-        smooth: true
+        color: "black"
     }
 
     MultiEffect {
@@ -37,25 +45,4 @@ Rectangle {
         maskSource: mask
     }
 
-    Item {
-        id: mask
-        width: image.width
-        height: image.height
-        layer.enabled: true
-        visible: false
-        layer.smooth: true
-        RoundedRectangle {
-            id: maskRect
-            width: image.width
-            height: image.height
-            radius: {
-                if (root.isCircle) {
-                    return maskRect.width / 2
-                } else {
-                    return root.radius
-                }
-            }
-            color: "black"
-        }
-    }
 }

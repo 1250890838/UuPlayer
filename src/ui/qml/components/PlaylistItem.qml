@@ -21,9 +21,8 @@ Item {
         anchors.fill: parent
         RoundedImage {
             id: image
-            radius: 10
-            isTopLeftRounded: true
-            isTopRightRounded: true
+            topLeftRadius: 10
+            topRightRadius: 10
             imageUrl: itemModel.coverUrl
             width: parent.width
             height: parent.height - 55
@@ -40,16 +39,15 @@ Item {
             }
         }
 
-        RoundedRectangle {
+        Rectangle {
             id: descRect
             width: parent.width
             height: 55
-            radius: 10
             color: "#FFB6C1"
             x: 0
             y: image.height
-            isBottomLeftRounded: true
-            isBottomRightRounded: true
+            bottomLeftRadius:10
+            bottomRightRadius:10
 
             NumberAnimation on height {
                 id: heightAnimation1

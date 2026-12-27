@@ -15,28 +15,24 @@ Item {
             id: albumImage
 
             RotationAnimation on rotation {
-                from: 0 // 起始角度
-                to: 360 // 终止角度
-                duration: 60000 // 动画时长（毫秒）
-                loops: Animation.Infinite // 无限循环
-                running: root.running // 自动启动
+                from: 0
+                to: 360
+                duration: 60000
+                loops: Animation.Infinite
+                running: root.running
             }
 
-            // 设置旋转中心点（默认是图像左上角 (0,0)）
             transform: Rotation {
-                origin.x: albumImage.width / 2 // 中心点 X
-                origin.y: albumImage.height / 2 // 中心点 Y
+                origin.x: albumImage.width / 2
+                origin.y: albumImage.height / 2
             }
 
             anchors.centerIn: parent
             width: parent.width / 4 * 2.7
             height: parent.height / 4 * 2.7
-            isCircle: true
+            radius: height / 2
+
             imageUrl: root.imageUrl
-            isTopLeftRounded: true
-            isTopRightRounded: true
-            isBottomLeftRounded: true
-            isBottomRightRounded: true
         }
     }
 }

@@ -38,10 +38,6 @@ Rectangle {
             height: width
             radius: width / 2
             imageUrl: modelData.avatarUrl
-            isTopLeftRounded: true
-            isTopRightRounded: true
-            isBottomLeftRounded: true
-            isBottomRightRounded: true
         }
         RowLayout {
             id: nameGenderrowLayout
