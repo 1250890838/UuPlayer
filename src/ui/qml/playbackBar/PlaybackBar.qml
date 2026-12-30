@@ -29,7 +29,7 @@ Item {
                 implicitHeight: 60
                 implicitWidth: 60
                 imageUrl: mediaData.album.picUrl
-                running: PlayController.isPlaying
+                running: PlaybackViewModel.isPlaying
                 MouseArea {
                     id: albumDisplayMouseArea
                     anchors.fill: parent
@@ -81,20 +81,20 @@ Item {
                         width: 28
                         height: 28
                         anchors.verticalCenter: parent.verticalCenter
-                        onClicked: PlayController.previous()
+                        onClicked: PlaybackViewModel.previous()
                     }
                     IconButton {
                         id: playbackButton
-                        icon: PlayController.isPlaying ? Icons.playbackBarPauseIcon : Icons.playbackBarPlayIcon
-                        hoveredIcon: PlayController.isPlaying ? Icons.playbackBarPauseIcon : Icons.playbackBarPlayIcon
+                        icon: PlaybackViewModel.isPlaying ? Icons.playbackBarPauseIcon : Icons.playbackBarPlayIcon
+                        hoveredIcon: PlaybackViewModel.isPlaying ? Icons.playbackBarPauseIcon : Icons.playbackBarPlayIcon
                         width: 41
                         height: 41
                         anchors.verticalCenter: parent.verticalCenter
                         onClicked: {
-                            if (PlayController.isPlaying)
-                                PlayController.pause();
+                            if (PlaybackViewModel.isPlaying)
+                                PlaybackViewModel.pause();
                             else
-                                PlayController.play();
+                                PlaybackViewModel.play();
                         }
                     }
                     IconButton {
@@ -103,10 +103,10 @@ Item {
                         width: 21
                         height: 21
                         anchors.verticalCenter: parent.verticalCenter
-                        onClicked: PlayController.next()
+                        onClicked: PlaybackViewModel.next()
                     }
                     IconButton {
-                        property int currentModeIndex: playbackModes.indexOf(PlayController.playmode)
+                        property int currentModeIndex: playbackModes.indexOf(PlaybackViewModel.playmode)
                         property var playbackModes: [PlayMode.Sequentially, PlayMode.ListLoop, PlayMode.SingleLoop, PlayMode.Shuffle]
                         property var playbackModeIcons: [Icons.playbackModeSequentialIcon, Icons.playbackModeListLoopIcon, Icons.playbackModeSingleLoopIcon, Icons.playbackModeShuffleIcon]
                         icon: playbackModeIcons[currentModeIndex]
@@ -116,7 +116,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         onClicked: {
                             currentModeIndex = (currentModeIndex + 1) % playbackModes.length;
-                            PlayController.playmode = playbackModes[currentModeIndex];
+                            PlaybackViewModel.playmode = playbackModes[currentModeIndex];
                         }
                     }
                 }
@@ -136,9 +136,9 @@ Item {
                         width: 310
                         height: 15
                         from: 0
-                        to: PlayController.duration
-                        value: PlayController.position
-                        onMoved: PlayController.position = this.value
+                        to: PlaybackViewModel.duration
+                        value: PlaybackViewModel.position
+                        onMoved: PlaybackViewModel.position = this.value
                         HoverHandler {
                             cursorShape: Qt.PointingHandCursor
                         }

@@ -6,12 +6,14 @@
 
 #include "apiclient.h"
 #include "apiendpoints.h"
+#include "cache.h"
 #include "mappers.h"
 
 namespace core {
 
-PlaylistRepository::PlaylistRepository(ApiClient* api, QObject* parent)
-    : QObject(parent), m_api(api) {}
+PlaylistRepository::PlaylistRepository(ApiClient* api, SongCache* cache,
+                                       QObject* parent)
+    : QObject(parent), m_api(api), m_cache(cache) {}
 
 void PlaylistRepository::fetchTop(const QString& category, int offset,
                                   int limit) {
@@ -87,10 +89,12 @@ void PlaylistRepository::fetchDetail(qulonglong id) {
                                   {});
                  return;
                }
-               emit detailReady(
-                   error_code::NoError,
-                   mappers::playlistItem(
-                       object->value(QStringLiteral("playlist")).toObject()));
+               const entities::PlaylistItem playlist = mappers::playlistItem(
+                   object->value(QStringLiteral("playlist")).toObject());
+               for (const entities::MediaItem& item : playlist.mediaItems()) {
+                 m_cache->put(item);
+               }
+               emit detailReady(error_code::NoError, playlist);
              });
 }
 

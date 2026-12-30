@@ -14,12 +14,9 @@
 #include "models/mediaitemfilterproxymodel.h"
 #include "models/mediaitemmodel.h"
 
-namespace viewmodel {
-class PlayController;
-}
-
 namespace core {
 class CommentRepository;
+class PlaybackService;
 class PlaylistRepository;
 class SongRepository;
 }
@@ -54,13 +51,11 @@ class PlaylistDetailsViewModel : public QObject {
   ~PlaylistDetailsViewModel() override = default;
 
   Q_INVOKABLE void fetchDetail(qulonglong id);
-  Q_INVOKABLE void fetchLyric(qulonglong id);
   Q_INVOKABLE void fetchComments(qulonglong id, quint32 offset, quint32 limit);
-  Q_INVOKABLE void fetchMediaUrl(qulonglong id,
-                                 sound_level::SoundQualityLevel level);
   Q_INVOKABLE void fetchSubscribers(qulonglong id, quint32 offset = 0,
                                     quint32 limit = 30);
   Q_INVOKABLE void playAll();
+  Q_INVOKABLE void togglePlay(qulonglong id);
 
   entities::PlaylistItem playlist() { return m_playlist.value(); }
   QList<entities::CommentItem> comments() { return m_comments.value(); }
@@ -95,13 +90,14 @@ class PlaylistDetailsViewModel : public QObject {
 
  signals:
   void mediasChanged();
-  void mediaUrlReady(error_code::ErrorCode code, qulonglong id);
 
  private:
+  void playItem(qulonglong id);
+
   core::PlaylistRepository* m_playlists = nullptr;
   core::CommentRepository* m_commentsRepository = nullptr;
   core::SongRepository* m_songs = nullptr;
-  PlayController* m_player = nullptr;
+  core::PlaybackService* m_playback = nullptr;
 
   QProperty<entities::PlaylistItem> m_playlist;
   QProperty<QList<entities::CommentItem>> m_comments;

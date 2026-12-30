@@ -1,7 +1,7 @@
 #include "playlistdetailsviewmodel.h"
 
 #include "app/appcontext.h"
-#include "playcontroller.h"
+#include "playbackservice.h"
 #include "repositories/commentrepository.h"
 #include "repositories/playlistrepository.h"
 #include "repositories/songrepository.h"
@@ -13,7 +13,7 @@ PlaylistDetailsViewModel::PlaylistDetailsViewModel() {
   m_playlists = context->playlists();
   m_commentsRepository = context->comments();
   m_songs = context->songs();
-  m_player = context->play();
+  m_playback = context->playbackService();
 
   m_mediasProxyModel.setSourceModel(&m_mediasModel);
   m_mediasProxyModel.setDynamicSortFilter(true);
@@ -60,19 +60,6 @@ PlaylistDetailsViewModel::PlaylistDetailsViewModel() {
             all.append(comments);
             m_comments.setValue(all);
           });
-
-  connect(m_songs, &core::SongRepository::urlReady, this,
-          [this](error_code::ErrorCode code, qulonglong id, const QUrl& url) {
-            if (code != error_code::NoError) {
-              return;
-            }
-            m_mediasModel.setUrl(id, url);
-            const entities::MediaItem item = m_mediasModel.getItemForId(id);
-            if (item.id != 0) {
-              m_player->appendMediaItem(item);
-            }
-            emit mediaUrlReady(code, id);
-          });
 }
 
 void PlaylistDetailsViewModel::fetchDetail(qulonglong id) {
@@ -81,22 +68,9 @@ void PlaylistDetailsViewModel::fetchDetail(qulonglong id) {
   m_playlists->fetchDetail(id);
 }
 
-void PlaylistDetailsViewModel::fetchLyric(qulonglong id) {
-  m_songs->fetchLyric(id);
-}
-
 void PlaylistDetailsViewModel::fetchComments(qulonglong id, quint32 offset,
                                               quint32 limit) {
   m_commentsRepository->fetchPlaylistComments(id, int(offset), int(limit));
-}
-
-void PlaylistDetailsViewModel::fetchMediaUrl(
-    qulonglong id, sound_level::SoundQualityLevel level) {
-  const entities::MediaItem item = m_mediasModel.getItemForId(id);
-  if (item.id != 0) {
-    m_player->appendMediaItem(item);
-  }
-  m_player->play(id, level);
 }
 
 void PlaylistDetailsViewModel::fetchSubscribers(qulonglong id, quint32 offset,
@@ -109,10 +83,30 @@ void PlaylistDetailsViewModel::playAll() {
   if (items.isEmpty()) {
     return;
   }
+  QList<qulonglong> ids;
+  ids.reserve(items.size());
   for (const entities::MediaItem& item : items) {
-    m_player->appendMediaItem(item);
+    ids.append(item.id);
   }
-  m_player->play(items.first().id);
+  m_playback->append(ids);
+  m_playback->play(ids.first());
+}
+
+void PlaylistDetailsViewModel::togglePlay(qulonglong id) {
+  if (m_playback->isPlaying() && m_playback->currentMediaId() == id) {
+    m_playback->pause();
+    return;
+  }
+  playItem(id);
+}
+
+void PlaylistDetailsViewModel::playItem(qulonglong id) {
+  if (m_mediasModel.getItemForId(id).id == 0) {
+    return;
+  }
+  m_playback->append(id);
+  m_playback->play(id, sound_level::SoundQualityLevel::Standard);
+  m_songs->fetchLyric(id);
 }
 
 }  // namespace viewmodel

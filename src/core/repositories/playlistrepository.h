@@ -12,11 +12,13 @@
 namespace core {
 
 class ApiClient;
+class SongCache;
 
 class PlaylistRepository : public QObject {
   Q_OBJECT
  public:
-  explicit PlaylistRepository(ApiClient* api, QObject* parent = nullptr);
+  explicit PlaylistRepository(ApiClient* api, SongCache* cache,
+                              QObject* parent = nullptr);
 
   void fetchTop(const QString& category, int offset, int limit);
   void fetchCategories();
@@ -35,6 +37,7 @@ class PlaylistRepository : public QObject {
 
  private:
   ApiClient* m_api = nullptr;
+  SongCache* m_cache = nullptr;
 };
 
 }  // namespace core

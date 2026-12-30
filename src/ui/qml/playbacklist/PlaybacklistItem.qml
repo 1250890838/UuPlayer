@@ -65,7 +65,7 @@ Item {
         id: container
         color: {
             let curColor = (hoverHandler.hovered
-                            || PlayController.currMediaItem.id
+                            || PlaybackViewModel.currMediaItem.id
                             === model.id) ? "#edeeef" : "transparent"
             return curColor
         }
@@ -100,13 +100,13 @@ Item {
 
                 Image {
                     id: onCoverImage
-                    source: (PlayController.currMediaItem.id === model.id
-                             && PlayController.isPlaying) ? Icons.pauseIcon : Icons.playIcon
+                    source: (PlaybackViewModel.currMediaItem.id === model.id
+                             && PlaybackViewModel.isPlaying) ? Icons.pauseIcon : Icons.playIcon
                     width: 15
                     height: 15
                     anchors.centerIn: parent
                     visible: {
-                        if (PlayController.currMediaItem.id === model.id)
+                        if (PlaybackViewModel.currMediaItem.id === model.id)
                             return true
                         if (hoverHandler.hovered)
                             return true
@@ -120,11 +120,11 @@ Item {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                        if (PlayController.isPlaying
-                                && PlayController.currMediaItem.id === model.id) {
-                            PlayController.pause()
+                        if (PlaybackViewModel.isPlaying
+                                && PlaybackViewModel.currMediaItem.id === model.id) {
+                            PlaybackViewModel.pause()
                         } else {
-                            PlayController.play(model.id)
+                            PlaybackViewModel.play(model.id)
                         }
                     }
                 }

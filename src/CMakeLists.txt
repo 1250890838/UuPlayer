@@ -157,6 +157,10 @@ qt_add_executable(uu
     core/mappers.cc
     core/audioplayer.h
     core/audioplayer.cc
+    core/cache.h
+    core/cache.cc
+    core/playbackservice.h
+    core/playbackservice.cc
     core/entities/types.h
     core/entities/albumitem.h
     core/entities/aristitem.h
@@ -185,14 +189,16 @@ qt_add_executable(uu
     viewmodels/logincontroller.cc
     viewmodels/lyricsviewcontroller.h
     viewmodels/lyricsviewcontroller.cc
-    viewmodels/playcontroller.h
-    viewmodels/playcontroller.cc
+    viewmodels/playbackviewmodel.h
+    viewmodels/playbackviewmodel.cc
     viewmodels/playlistdetailsviewmodel.h
     viewmodels/playlistdetailsviewmodel.cc
     viewmodels/models/mediaitemfilterproxymodel.h
     viewmodels/models/mediaitemfilterproxymodel.cc
     viewmodels/models/mediaitemmodel.h
     viewmodels/models/mediaitemmodel.cc
+    viewmodels/models/playbackqueuemodel.h
+    viewmodels/models/playbackqueuemodel.cc
     viewmodels/models/playlistitemmodel.h
     viewmodels/models/playlistitemmodel.cc
 

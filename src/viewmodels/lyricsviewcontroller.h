@@ -9,11 +9,8 @@
 #include "entities/types.h"
 
 namespace core {
+class PlaybackService;
 class SongRepository;
-}
-
-namespace viewmodel {
-class PlayController;
 }
 
 namespace viewmodel {
@@ -32,8 +29,8 @@ class LyricsViewController : public QObject {
                  bindableCurrentLineIndex FINAL)
 
  public:
-  LyricsViewController(core::SongRepository* songs, PlayController* play,
-                       QObject* parent = nullptr);
+  LyricsViewController(core::SongRepository* songs,
+                       core::PlaybackService* play, QObject* parent = nullptr);
 
   QVariantList lyricsText() { return m_lyricsText.value(); }
   QBindable<QVariantList> bindableLyricsText() { return &m_lyricsText; }
@@ -61,7 +58,7 @@ class LyricsViewController : public QObject {
   void reset();
 
   core::SongRepository* m_songs = nullptr;
-  PlayController* m_play = nullptr;
+  core::PlaybackService* m_play = nullptr;
   QList<entities::LyricLine> m_lyricLines;
 
   QProperty<QVariantList> m_lyricsText;

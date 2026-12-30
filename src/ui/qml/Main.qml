@@ -95,10 +95,10 @@ Window {
 
         PlaybackBar {
             id: playbackBar
-            visible: PlayController.currMediaItem.id !== 0
+            visible: PlaybackViewModel.currMediaItem.id !== 0
             Layout.fillWidth: true
             implicitHeight: 80
-            mediaData: PlayController.currMediaItem
+            mediaData: PlaybackViewModel.currMediaItem
             Layout.bottomMargin: 30
         }
     }
@@ -146,7 +146,7 @@ Window {
         y: window.height
         z: 10
         transformOrigin: Item.Bottom
-        media: PlayController.currMediaItem
+        media: PlaybackViewModel.currMediaItem
         states: [
             State {
                 name: "closed"

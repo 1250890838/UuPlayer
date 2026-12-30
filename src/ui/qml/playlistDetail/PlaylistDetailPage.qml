@@ -370,11 +370,8 @@ Flickable {
                         delegate: MediaItem {
                             implicitHeight: 55
                             Layout.fillWidth: true
-                            onPlayRequested: {
-                                detailsViewModel.fetchMediaUrl(model.id,
-                                                                SoundLevel.Standard)
-                                detailsViewModel.fetchLyric(model.id)
-                            }
+                            onPlayRequested: detailsViewModel.togglePlay(
+                                                 model.id)
                         }
                     }
                     Item {

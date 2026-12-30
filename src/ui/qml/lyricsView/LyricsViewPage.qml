@@ -65,7 +65,7 @@ Page {
             albumImagePath: root.media?.album?.picUrl ?? ""
             Layout.preferredWidth: root.width / 3.5
             Layout.preferredHeight: recorder.width
-            playing: PlayController.isPlaying
+            playing: PlaybackViewModel.isPlaying
         }
 
         Item {
@@ -150,19 +150,19 @@ Page {
                         onClicked: {
                             lyricsListView.autoUpdateIndex = true;
                             restoreAutoUpdateTimer.stop();
-                            PlayController.position = modelData.start;
+                            PlaybackViewModel.position = modelData.start;
                         }
                     }
 
                     // Connections {
                     //     // ms
-                    //     target: PlayController
+                    //     target: PlaybackViewModel
                     //     function onPositionChanged() {
-                    //         let position = PlayController.position;
-                    //         if (lyricsListView.currentIndex === PlayController.lyric.length - 1)
+                    //         let position = PlaybackViewModel.position;
+                    //         if (lyricsListView.currentIndex === PlaybackViewModel.lyric.length - 1)
                     //             return;
                     //         if (lyricsListView.autoUpdateIndex) {
-                    //             lyricsListView.currentIndex = Utils.findClosestLowerIndexBinarySearch(PlayController.lyric, position);
+                    //             lyricsListView.currentIndex = Utils.findClosestLowerIndexBinarySearch(PlaybackViewModel.lyric, position);
                     //             lyricsListView.positionViewAtIndex(lyricsListView.currentIndex, ListView.Center);
                     //             root.currentLyricText = lyricsListView.currentItem?.lyricText ?? null;
                     //         }

@@ -28,7 +28,8 @@ int main(int argc, char* argv[]) {
   engine.addImageProvider(QStringLiteral("net"),
                           new ui::ImageProvider(imageStore));
 
-  qmlRegisterSingletonInstance("app", 1, 0, "PlayController", context.play());
+  qmlRegisterSingletonInstance("app", 1, 0, "PlaybackViewModel",
+                               context.playbackViewModel());
   qmlRegisterSingletonInstance("app", 1, 0, "LyricsViewController",
                                context.lyrics());
   qmlRegisterSingletonInstance("app", 1, 0, "LoginController",

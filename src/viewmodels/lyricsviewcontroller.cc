@@ -3,7 +3,7 @@
 #include <QtGlobal>
 #include <QtMath>
 
-#include "playcontroller.h"
+#include "playbackservice.h"
 #include "repositories/songrepository.h"
 
 namespace viewmodel {
@@ -64,13 +64,13 @@ int findTokenIndexByPos(const QVector<entities::LyricToken>& tokens,
 }  // namespace
 
 LyricsViewController::LyricsViewController(core::SongRepository* songs,
-                                           PlayController* play,
+                                           core::PlaybackService* play,
                                            QObject* parent)
     : QObject(parent), m_songs(songs), m_play(play) {
   reset();
   connect(m_songs, &core::SongRepository::lyricReady, this,
           &LyricsViewController::onLyricsReady);
-  connect(m_play, &PlayController::positionChanged, this,
+  connect(m_play, &core::PlaybackService::positionChanged, this,
           &LyricsViewController::onPositionChanged);
 }
 
@@ -86,7 +86,7 @@ void LyricsViewController::reset() {
 void LyricsViewController::onLyricsReady(
     error_code::ErrorCode code, qulonglong id,
     const QList<entities::LyricLine>& lines) {
-  const qulonglong currentId = m_play->currMediaItem().id;
+  const qulonglong currentId = m_play->currentMediaId();
   if ((currentId != 0 && currentId != id) || code != error_code::NoError) {
     reset();
     return;

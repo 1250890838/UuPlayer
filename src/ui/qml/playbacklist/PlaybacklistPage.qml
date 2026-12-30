@@ -88,7 +88,7 @@ Popup {
                     Repeater {
                         id: repeater
                         property bool isOneDragging: false
-                        model: PlayController.medias
+                        model: PlaybackViewModel.medias
                         PlaybacklistItem {
                             id: playbacklistItem
                             implicitWidth: flickable.width

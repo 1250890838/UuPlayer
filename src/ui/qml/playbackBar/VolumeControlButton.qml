@@ -21,11 +21,11 @@ Item {
                 popup.open()
         }
         onClicked: {
-            if (PlayController.volumn !== 0) {
-                root.previousVolumn = PlayController.volumn
-                PlayController.volumn = 0
+            if (PlaybackViewModel.volumn !== 0) {
+                root.previousVolumn = PlaybackViewModel.volumn
+                PlaybackViewModel.volumn = 0
             } else {
-                PlayController.volumn = root.previousVolumn
+                PlaybackViewModel.volumn = root.previousVolumn
             }
         }
     }
@@ -62,8 +62,8 @@ Item {
                     reverse: true
                     showOnHover: false
                     orientation: Qt.Vertical
-                    value: PlayController.volumn
-                    onMoved: PlayController.volumn = this.value
+                    value: PlaybackViewModel.volumn
+                    onMoved: PlaybackViewModel.volumn = this.value
                 }
                 Text {
                     id: currVolumnText

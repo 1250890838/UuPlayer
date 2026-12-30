@@ -48,19 +48,19 @@ Window {
             hoveredIcon: Icons.desktoplyricPreviousIcon
             width: 14
             height: 14
-            onClicked: PlayController.previous()
+            onClicked: PlaybackViewModel.previous()
             anchors.verticalCenter: parent.verticalCenter
         }
         IconButton {
-            icon: PlayController.isPlaying ? Icons.desktoplyricPauseIcon : Icons.desktoplyricPlayIcon
-            hoveredIcon: PlayController.isPlaying ? Icons.desktoplyricPauseIcon : Icons.desktoplyricPlayIcon
+            icon: PlaybackViewModel.isPlaying ? Icons.desktoplyricPauseIcon : Icons.desktoplyricPlayIcon
+            hoveredIcon: PlaybackViewModel.isPlaying ? Icons.desktoplyricPauseIcon : Icons.desktoplyricPlayIcon
             width: 20
             height: 20
             onClicked: {
-                if (PlayController.isPlaying)
-                    PlayController.pause();
+                if (PlaybackViewModel.isPlaying)
+                    PlaybackViewModel.pause();
                 else
-                    PlayController.play();
+                    PlaybackViewModel.play();
             }
             anchors.verticalCenter: parent.verticalCenter
         }
@@ -69,7 +69,7 @@ Window {
             hoveredIcon: Icons.desktoplyricNextIcon
             width: 13
             height: 13
-            onClicked: PlayController.next()
+            onClicked: PlaybackViewModel.next()
             anchors.verticalCenter: parent.verticalCenter
         }
         IconButton {

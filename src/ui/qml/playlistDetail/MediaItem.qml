@@ -13,8 +13,8 @@ Item {
         ShowWave
     }
 
-    readonly property bool isPlaying: PlayController.isPlaying
-    readonly property bool isCurrMedia: PlayController.currMediaItem.id === model.id
+    readonly property bool isPlaying: PlaybackViewModel.isPlaying
+    readonly property bool isCurrMedia: PlaybackViewModel.currentMediaId === model.id
 
     property int showType: {
         if (mouseArea.containsMouse || (isCurrMedia && !isPlaying))
@@ -122,14 +122,7 @@ Item {
             hoveredIcon: Icons.playGrayIcon
             Layout.preferredHeight: indexLabel.implicitHeight
             Layout.preferredWidth: 25
-            onClicked: {
-                if (PlayController.isPlaying
-                        && PlayController.currMediaItem.id === model.id) {
-                    PlayController.pause()
-                } else {
-                    root.playRequested()
-                }
-            }
+            onClicked: root.playRequested()
         }
         Row {
             Layout.fillWidth: true
