@@ -34,7 +34,7 @@ class PlaybackViewModel : public QObject {
                              QObject* parent = nullptr);
 
   Q_INVOKABLE void play(qulonglong id);
-  Q_INVOKABLE void play();
+  Q_INVOKABLE void resume();
   Q_INVOKABLE void pause();
   Q_INVOKABLE void next();
   Q_INVOKABLE void previous();

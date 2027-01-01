@@ -60,7 +60,7 @@ Window {
                 if (PlaybackViewModel.isPlaying)
                     PlaybackViewModel.pause();
                 else
-                    PlaybackViewModel.play();
+                    PlaybackViewModel.resume();
             }
             anchors.verticalCenter: parent.verticalCenter
         }

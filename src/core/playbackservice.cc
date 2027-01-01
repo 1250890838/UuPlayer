@@ -72,7 +72,7 @@ void PlaybackService::play(qulonglong id,
   m_songRepos->fetchUrl(id, level);
 }
 
-void PlaybackService::play() {
+void PlaybackService::resume() {
   m_player.play();
 }
 

@@ -43,8 +43,8 @@ void PlaybackViewModel::play(qulonglong id) {
   m_playback->play(id);
 }
 
-void PlaybackViewModel::play() {
-  m_playback->play();
+void PlaybackViewModel::resume() {
+  m_playback->resume();
 }
 
 void PlaybackViewModel::pause() {

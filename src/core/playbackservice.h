@@ -35,7 +35,7 @@ class PlaybackService : public QObject {
   void play(qulonglong id,
             sound_level::SoundQualityLevel level =
                 sound_level::SoundQualityLevel::Exhigh);
-  void play();
+  void resume();
   void pause();
   void next();
   void previous();
