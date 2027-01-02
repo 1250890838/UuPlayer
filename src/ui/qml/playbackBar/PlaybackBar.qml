@@ -69,8 +69,8 @@ Item {
 
             Column {
                 id: playbackCenterColumn
-                Layout.fillWidth: true // 占据剩余空间
-                Layout.alignment: Qt.AlignHCenter // 水平居中
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignHCenter
                 Row {
                     id: playbackButtons
                     spacing: 25

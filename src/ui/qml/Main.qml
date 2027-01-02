@@ -95,11 +95,10 @@ Window {
 
         PlaybackBar {
             id: playbackBar
-            visible: PlaybackViewModel.currMediaItem.id !== 0
+            visible: PlaybackViewModel.currentMediaId !== 0
             Layout.fillWidth: true
             implicitHeight: 80
             mediaData: PlaybackViewModel.currMediaItem
-            Layout.bottomMargin: 30
         }
     }
 
