@@ -16,6 +16,23 @@ inline QString qrCheck() {
   return host + QStringLiteral("/login/qr/check");
 }
 
+inline QString loginByPhone() {
+  return host + QStringLiteral("/login/cellphone");
+}
+inline QString sendCaptcha() {
+  return host + QStringLiteral("/captcha/sent");
+}
+inline QString verifyCaptcha() {
+  return host + QStringLiteral("/captcha/verify");
+}
+
+inline QString loginByEmail() {
+  return host + QStringLiteral("/login");
+}
+inline QString logout() {
+  return host + QStringLiteral("/logout");
+}
+
 inline QString topPlaylists() {
   return host + QStringLiteral("/top/playlist");
 }
