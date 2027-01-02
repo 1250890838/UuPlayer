@@ -148,6 +148,8 @@ qt_add_executable(uu
 
     app/appcontext.h
     app/appcontext.cc
+    app/singleinstanceguard.h
+    app/singleinstanceguard.cc
 
     core/apiclient.h
     core/apiclient.cc
