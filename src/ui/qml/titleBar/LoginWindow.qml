@@ -177,7 +177,7 @@ Window {
             }
         }
 
-        IconButton {
+        UButton {
             width: 28
             height: 28
             margins: 0

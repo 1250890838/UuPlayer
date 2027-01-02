@@ -8,7 +8,7 @@ Item {
     property size buttonSize: "20x20"
     property size popupSize: Qt.size(20, 133)
     property real previousVolumn: 0
-    IconButton {
+    UButton {
         id: iconButton
         icon: Boolean(
                   volumnSlider.value) ? Icons.playbackBarVolumnOpenIcon : Icons.playbackBarVolumnCloseIcon

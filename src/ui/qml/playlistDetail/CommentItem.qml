@@ -35,7 +35,7 @@ Pane {
         anchors.fill: parent
         anchors.bottomMargin: 18
         spacing: 15
-        IconButton {
+        UButton {
             id: iconButton
             icon: modelData.userData.avatarUrl
             hoveredIcon: modelData.userData.avatarUrl
@@ -96,7 +96,7 @@ Pane {
                         font.pointSize: 9
                         anchors.verticalCenter: parent.verticalCenter
                     }
-                    IconButton {
+                    UButton {
                         icon: Icons.commentItemLikeIcon
                         hoveredIcon: Icons.commentItemLikeIcon
                         width: 18
@@ -104,13 +104,13 @@ Pane {
                     }
                 }
             }
-            IconButton {
+            UButton {
                 icon: Icons.commentItemShareIcon
                 hoveredIcon: Icons.commentItemShareIcon
                 width: 16
                 height: 16
             }
-            IconButton {
+            UButton {
                 icon: Icons.commentItemCommentIcon
                 hoveredIcon: Icons.commentItemCommentIcon
                 width: 16

@@ -43,7 +43,7 @@ Window {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.topMargin: 14
         opacity: root.uiMode == panel ? 1 : 0
-        IconButton {
+        UButton {
             icon: Icons.desktoplyricPreviousIcon
             hoveredIcon: Icons.desktoplyricPreviousIcon
             width: 14
@@ -51,7 +51,7 @@ Window {
             onClicked: PlaybackViewModel.previous()
             anchors.verticalCenter: parent.verticalCenter
         }
-        IconButton {
+        UButton {
             icon: PlaybackViewModel.isPlaying ? Icons.desktoplyricPauseIcon : Icons.desktoplyricPlayIcon
             hoveredIcon: PlaybackViewModel.isPlaying ? Icons.desktoplyricPauseIcon : Icons.desktoplyricPlayIcon
             width: 20
@@ -64,7 +64,7 @@ Window {
             }
             anchors.verticalCenter: parent.verticalCenter
         }
-        IconButton {
+        UButton {
             icon: Icons.desktoplyricNextIcon
             hoveredIcon: Icons.desktoplyricNextIcon
             width: 13
@@ -72,14 +72,14 @@ Window {
             onClicked: PlaybackViewModel.next()
             anchors.verticalCenter: parent.verticalCenter
         }
-        IconButton {
+        UButton {
             icon: Icons.desktoplyricSettingIcon
             hoveredIcon: Icons.desktoplyricSettingIcon
             width: 21
             height: 21
             anchors.verticalCenter: parent.verticalCenter
         }
-        IconButton {
+        UButton {
             icon: Icons.desktoplyricLockedIcon
             hoveredIcon: Icons.desktoplyricLockedIcon
             width: 20
@@ -91,7 +91,7 @@ Window {
                 toast.show("已锁定桌面歌词：按 Ctrl+Alt+L 解锁", 2000);
             }
         }
-        IconButton {
+        UButton {
             icon: Icons.desktoplyricCloseIcon
             hoveredIcon: Icons.desktoplyricCloseIcon
             width: 20

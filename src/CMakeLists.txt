@@ -20,14 +20,13 @@ set(qml_files
     ui/qml/components/CTab.qml
     ui/qml/components/CarouselView.qml
     ui/qml/components/CatlistItem.qml
-    ui/qml/components/IconButton.qml
     ui/qml/components/IconLabel.qml
     ui/qml/components/PlaylistItem.qml
     ui/qml/components/RoundedImage.qml
 
     ui/qml/components/SearchBar.qml
-    ui/qml/components/TextIconButton.qml
     ui/qml/components/Toast.qml
+    ui/qml/components/UButton.qml
     ui/qml/components/UScrollBar.qml
     ui/qml/components/UTextEdit.qml
     ui/qml/components/Utils.js

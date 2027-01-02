@@ -23,7 +23,7 @@ Item {
         opacity: 1.0 - Math.min(distance * 0.35, 0.9)
     }
 
-    TextIconButton {
+    UButton {
         id: resumeButton
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter

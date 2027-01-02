@@ -68,7 +68,7 @@ Item {
             Row {
                 id: buttonGroupRow
                 spacing: 12
-                TextIconButton {
+                UButton {
                     id: playAllButton
                     icon: Icons.playIcon
                     iconWidth: 10
@@ -87,7 +87,7 @@ Item {
                         scale = 1
                     }
                 }
-                IconButton {
+                UButton {
                     backgroundColor: "#f0f3f6"
                     backgroundHoveredColor: "#f0f3f6"
                     borderWidth: 1
@@ -105,7 +105,7 @@ Item {
                         scale = 1
                     }
                 }
-                IconButton {
+                UButton {
                     radius: 6
                     backgroundColor: "#f0f3f6"
                     backgroundHoveredColor: "#f0f3f6"

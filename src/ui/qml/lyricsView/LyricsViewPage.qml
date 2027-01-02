@@ -21,7 +21,7 @@ Page {
             }
         }
     }
-    IconButton {
+    UButton {
         icon: Icons.downIcon
         x: 40
         y: 25
@@ -40,7 +40,7 @@ Page {
         Component.onCompleted: windowAgent.setHitTestVisible(this)
     }
 
-    IconButton {
+    UButton {
         icon: Icons.fullscreenIcon
         x: 95
         y: 25

@@ -101,7 +101,7 @@ Flickable {
                     Item {
                         width: 95
                         height: 38
-                        TextIconButton {
+                        UButton {
                             icon: Icons.playIcon
                             anchors.fill: parent
                             iconWidth: 10
@@ -127,7 +127,7 @@ Flickable {
                     Item {
                         width: 80
                         height: 38
-                        TextIconButton {
+                        UButton {
                             icon: Icons.subscribedIcon
                             anchors.fill: parent
                             iconWidth: 16
@@ -151,7 +151,7 @@ Flickable {
                     Item {
                         width: 80
                         height: 38
-                        TextIconButton {
+                        UButton {
                             icon: Icons.downloadManagerIcon
                             anchors.fill: parent
                             iconWidth: 16

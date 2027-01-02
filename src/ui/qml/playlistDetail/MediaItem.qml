@@ -114,7 +114,7 @@ Item {
             }
         }
         */
-        IconButton {
+        UButton {
             id: playButton
             visible: root.showType === MediaItem.ShowIcon
             icon: (root.isPlaying

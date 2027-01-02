@@ -73,7 +73,7 @@ Item {
                 Layout.fillHeight: true
             }
 
-            TextIconButton {
+            UButton {
                 id: loginButton
                 icon: Icons.defaultUserProfileIcon
                 iconWidth: 32
@@ -95,7 +95,7 @@ Item {
                 Component.onCompleted: windowAgent.setHitTestVisible(this)
             }
 
-            IconButton {
+            UButton {
                 id: skinButton
                 Layout.alignment: Qt.AlignRight
                 icon: Icons.skinIcon
@@ -111,7 +111,7 @@ Item {
                 Component.onCompleted: windowAgent.setHitTestVisible(this)
             }
 
-            IconButton {
+            UButton {
                 id: minButton
                 Layout.alignment: Qt.AlignRight
                 implicitHeight: 16
@@ -122,7 +122,7 @@ Item {
                 Component.onCompleted: windowAgent.setSystemButton(
                                            WindowAgent.Minimize, minButton)
             }
-            IconButton {
+            UButton {
                 id: maxButton
                 Layout.alignment: Qt.AlignRight
                 implicitHeight: 16
@@ -140,7 +140,7 @@ Item {
                     }
                 }
             }
-            IconButton {
+            UButton {
                 id: closeButton
                 Layout.alignment: Qt.AlignRight
                 Layout.rightMargin: 42

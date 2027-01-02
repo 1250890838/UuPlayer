@@ -75,7 +75,7 @@ Item {
                     id: playbackButtons
                     spacing: 25
                     anchors.horizontalCenter: parent.horizontalCenter
-                    IconButton {
+                    UButton {
                         icon: Icons.playbackBarPreviousIcon
                         hoveredIcon: Icons.playbackBarPreviousIcon
                         width: 28
@@ -83,7 +83,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         onClicked: PlaybackViewModel.previous()
                     }
-                    IconButton {
+                    UButton {
                         id: playbackButton
                         icon: PlaybackViewModel.isPlaying ? Icons.playbackBarPauseIcon : Icons.playbackBarPlayIcon
                         hoveredIcon: PlaybackViewModel.isPlaying ? Icons.playbackBarPauseIcon : Icons.playbackBarPlayIcon
@@ -97,7 +97,7 @@ Item {
                                 PlaybackViewModel.resume();
                         }
                     }
-                    IconButton {
+                    UButton {
                         icon: Icons.playbackBarNextIcon
                         hoveredIcon: Icons.playbackBarNextIcon
                         width: 21
@@ -105,7 +105,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         onClicked: PlaybackViewModel.next()
                     }
-                    IconButton {
+                    UButton {
                         property int currentModeIndex: playbackModes.indexOf(PlaybackViewModel.playmode)
                         property var playbackModes: [PlayMode.Sequentially, PlayMode.ListLoop, PlayMode.SingleLoop, PlayMode.Shuffle]
                         property var playbackModeIcons: [Icons.playbackModeSequentialIcon, Icons.playbackModeListLoopIcon, Icons.playbackModeSingleLoopIcon, Icons.playbackModeShuffleIcon]
@@ -153,7 +153,7 @@ Item {
                 }
             }
 
-            IconButton {
+            UButton {
                 id: playbacklistButton
                 implicitWidth: 21
                 implicitHeight: 21
@@ -165,7 +165,7 @@ Item {
                 }
             }
 
-            IconButton {
+            UButton {
                 id: lyricsButton
                 property Window lyricWindow: null
                 implicitHeight: 20
